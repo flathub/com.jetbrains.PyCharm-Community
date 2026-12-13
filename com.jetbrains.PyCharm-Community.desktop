@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=PyCharm Open
 GenericName=Python IDE
-Exec=pycharm-wrapper %F
+Exec=pycharm %F
 Terminal=false
 Icon=com.jetbrains.PyCharm-Community
 Type=Application
