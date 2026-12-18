@@ -80,6 +80,25 @@
     </screenshots>
     <!-- https://data.services.jetbrains.com/products/releases?code=PCP&type=release&latest=true -->
     <releases>
+        <release version="2026.3.2" date="2026-12-17">
+            <url type="details">https://youtrack.jetbrains.com/articles/PY-A-233538685</url>
+            <description>
+                <p>To learn more about the vulnerabilities fixed in this release, check out our Security Bulletin for PyCharm-specific and IntelliJ Platform issues. Security bulletins are usually published a few days after the release date.</p>
+                <p>This update fixes two regressions introduced earlier in the 2026.3 cycle, in Project Structure and in the run configuration editor, and reduces retained memory during code analysis:</p>
+                <heading>Interpreters and Packaging</heading>
+                <ul>
+                    <li>Adding a content root on the <em>Project Structure</em> page's <em>Sources</em> tab keeps the folder, whether you pick it with the native file chooser or the IDE's own one, instead of silently discarding it - PY-93885.</li>
+                </ul>
+                <heading>Run Configurations</heading>
+                <ul>
+                    <li>The interpreter list in the run configuration editor labels the project's default interpreter again, and keeping it selected no longer adds an interpreter path to the run configuration file, so the file doesn't show up as changed in version control for no reason - PY-94669.</li>
+                </ul>
+                <heading>Code Insight</heading>
+                <ul>
+                    <li>Two reachability caches used by control-flow analysis (<code>PyDataFlow.kt</code>) no longer retain a strongly-referenced map entry per PSI element, cutting retained memory by several megabytes after highlighting a large file - PY-92759.</li>
+                </ul>
+            </description>
+        </release>
         <release version="2026.3.1" date="2026-12-07">
             <url type="details">https://youtrack.jetbrains.com/articles/PY-A-233538664</url>
             <description>
@@ -143,23 +162,6 @@
             <description>
                 <p>This update fixes security issues.</p>
                 <p>Oracle's fixes for CVE-2026-91403 and CVE-2026-114820 were integrated into JBR.</p>
-            </description>
-        </release>
-        <release version="2026.2.3" date="2026-09-18">
-            <url type="details">https://youtrack.jetbrains.com/articles/PY-A-233538615</url>
-            <description>
-                <p>This update fixes several type-checking false positives along with issues in Ruff, Jupyter, Databricks, and interpreter setup:</p>
-                <ul>
-                    <li>Get correct type inference from Numpy-style docstrings, including favoring type annotations over docstring types and handling <code>tuple[...]</code> with three or more arguments.</li>
-                    <li>Avoid false positive warnings about missing <code>str</code> or <code>repr</code> implementations for <code>IPv4Address</code>/<code>IPv6Address</code>, string literals, and <code>str</code> subtypes.</li>
-                    <li>Avoid a false positive <code>Expected type 'TypedDict | None', got 'dict' instead</code> error when passing a <code>dict</code> where a <code>TypedDict | None</code> is expected.</li>
-                    <li>Get better handling of <code># type: ignore</code> comments.</li>
-                    <li>Avoid duplicated type checker messages for Pydantic <code>Field</code>.</li>
-                    <li>Avoid a crash loop when using Ruff version 0.16.5 or later.</li>
-                    <li>Generate a new Python environment with <code>uv</code> even when <code>UV_PROJECT_ENVIRONMENT</code> is set.</li>
-                    <li>See Jupyter variables again when using a remote Conda interpreter.</li>
-                    <li>Let the Databricks plugin respect your proxy settings in PyCharm 2026.</li>
-                </ul>
             </description>
         </release>
     </releases>
